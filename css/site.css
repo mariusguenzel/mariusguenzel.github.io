@@ -438,12 +438,24 @@ details[open] > summary .caret { transform: rotate(180deg); }
    from the other direction. Raised explicitly rather than trusting the font -
    Archivo sets the asterisk near the middle of the cap height, which reads as
    punctuation; lifted, it reads as the reference mark it is. */
+/* Raised with vertical-align, NOT with display:inline-block + transform, and
+   that is the whole point rather than a style preference. An inline-block is
+   an atomic inline box, and browsers take a soft wrap opportunity between text
+   and an adjacent atomic box even with no whitespace between them - so
+   "...Fall 2019 Meeting" could break away from its own "*", orphaning the
+   marker onto the next line. An ordinary inline offers no such opportunity, so
+   the marker stays welded to the word it marks. vertical-align does the lift
+   that transform used to, and transform does not apply to a non-replaced
+   inline anyway, so the two changes have to happen together.
+
+   Side effect to accept: vertical-align affects the line box where transform
+   did not, so a line carrying a marker is a hair taller. At line-height 1.75
+   in the list and 1.5 in the legend that is absorbed. */
 .panel .mk {
   color: var(--muted);
   font-weight: 500;
   font-style: normal;
-  display: inline-block;
-  transform: translateY(-0.22em);
+  vertical-align: 0.22em;
 }
 
 .ph { color: var(--muted); font-style: italic; }
