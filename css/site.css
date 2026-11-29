@@ -435,7 +435,7 @@ details[open] > summary .caret { transform: rotate(180deg); }
    Archivo sets the asterisk near the middle of the cap height, which reads as
    punctuation; lifted, it reads as the reference mark it is. */
 .panel .mk {
-  color: var(--ink);
+  color: var(--muted);
   font-weight: 500;
   font-style: normal;
   display: inline-block;
