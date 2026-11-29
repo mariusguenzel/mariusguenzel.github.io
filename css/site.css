@@ -439,20 +439,23 @@ details[open] > summary .caret { transform: rotate(90deg); }
   color: var(--muted);
   line-height: 1.5;
 }
-.talks > summary .caret { margin-top: 0.3em; }
-/* The whole line sits at muted 400, exactly like the Abstract label. An
-   earlier version set the label to ink 500 and the affordance likewise, which
-   made this row outweigh Abstract - an inverted hierarchy, since the abstract
-   is the more important drawer. The colon does the separating work instead.
-   The affordance is an ellipsis rather than a word: the caret at the start of
-   the line already says "expandable", so what was missing was a mark at the
-   END saying the list is cut short, which is what an ellipsis means. */
+/* No trailing affordance - no "more", no ellipsis, nothing after the last
+   venue. The word "Selected" in the label already says the list is a subset,
+   so a trailing mark says it a second time, and the line is better off ending
+   on a venue name than on furniture. Discoverability is carried by the label
+   instead: it is the only accent-coloured thing in the row, with the caret
+   beside it, so the control is the label and the content stays neutral.
+
+   Weight stays 400 everywhere. An earlier version set the label to ink 500,
+   which made this row outweigh Abstract - an inverted hierarchy, since the
+   abstract is the more important drawer. Colour does the work, not weight. */
+.talks > summary .caret { margin-top: 0.3em; color: var(--accent); }
+.talks > summary .talk-label { color: var(--accent); }
+/* Hover must not reach the venue names: three venues in accent read as three
+   separate links, which is the failure the muting exists to prevent. */
 .talks > summary:hover { color: var(--muted); text-decoration: none; }
-/* No underline on hover - underlining an ellipsis reads as a typo. */
-.talks > summary:hover .more,
+.talks > summary:hover .talk-label { color: var(--accent-hov); text-decoration: underline; }
 .talks > summary:hover .caret { color: var(--accent-hov); }
-/* Open, the full list is directly below, so the affordance has done its job. */
-.talks[open] > summary .more { display: none; }
 
 /* ---------- discussions ---------- */
 
