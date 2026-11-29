@@ -333,27 +333,38 @@ h1, h2, h3, p { margin: 0; }
 .disclosures { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
 details { width: 100%; }
 
+/* display is block, not flex, and the caret is inline. That is load-bearing:
+   as a flex sibling a trailing caret sits at the top-right of the text BLOCK,
+   so on a Presentations row wrapping to three lines it would float up beside
+   the first line with white space beneath it. Inline, it follows the last
+   venue and wraps with the text, which is the whole point of trailing it.
+   width: fit-content keeps the hit target hugging the label rather than
+   spanning the measure. */
 details > summary {
   list-style: none;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  /* Muted, not --accent. An accordion does not navigate, so painting it the
-     link colour makes the system claim something untrue - and at 9 Abstract
-     labels, 10 "more" and 19 carets it put 38 blue decoys against the 13 real
-     links on the Research page, diluting the PDF / NBER WP rows that are the
-     most-clicked things on the site. Hover brings the blue in, so the
-     affordance is revealed on contact rather than advertised at rest. */
-  color: var(--muted);
+  display: block;
+  color: var(--accent);
   font-size: 13.5px;
   width: fit-content;
   padding: 2px 0;
 }
 details > summary::-webkit-details-marker { display: none; }
 details > summary:hover { color: var(--accent-hov); text-decoration: underline; }
-.caret { flex: 0 0 7px; fill: currentColor; transition: transform 120ms ease; }
-details[open] > summary .caret { transform: rotate(90deg); }
+/* Trailing and pointing DOWN, matching .menu-caret on the mobile nav, which
+   already worked this way. The site had two contradictory disclosure
+   conventions - leading/right/90deg here, trailing/down/180deg there. Down is
+   also the honest direction: the panel opens below, and flipping to point up
+   reads as "close". A right triangle only makes sense leading, which is the
+   file-tree convention. */
+.caret {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-left: 6px;
+  fill: currentColor;
+  transition: transform 120ms ease;
+}
+details[open] > summary .caret { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .caret { transition: none; } }
 
 .panel { border-left: 1px solid var(--rule); padding: 2px 0 2px 16px; margin: 6px 0 8px; }
@@ -385,9 +396,12 @@ details[open] > summary .caret { transform: rotate(90deg); }
 /* No rules inside the panel. The panel already has a left border; three
    hairlines in a 13.5px block turned a short list into a small table.
    Space does the separating instead. */
+/* Italic: the scope line and the legend are editorial notes ABOUT the list,
+   not entries in it, so they are set apart from the roman venue names. */
 .panel .scope {
   font-size: 12px;
   line-height: 1.5;
+  font-style: italic;
   color: var(--muted);
   margin-bottom: 9px;
 }
@@ -401,15 +415,20 @@ details[open] > summary .caret { transform: rotate(90deg); }
   margin-top: 10px;
   font-size: 12px;
   line-height: 1.5;
+  font-style: italic;
   color: var(--muted);
 }
 /* The marker in ink so the eye can match it to the list above, raised
    explicitly rather than relying on the font. Archivo sets the asterisk
    near the middle of the cap height, which reads as punctuation; lifted it
    reads as the reference mark it is. */
+/* The markers stay roman while the legend text around them is italic: an
+   italic asterisk no longer matches the upright one printed in the list, and
+   a reference mark has to be identical in both places to be matched by eye. */
 .panel .legend .mk {
   color: var(--ink);
   font-weight: 500;
+  font-style: normal;
   display: inline-block;
   transform: translateY(-0.22em);
 }
@@ -421,38 +440,32 @@ details[open] > summary .caret { transform: rotate(90deg); }
    opens the full list with years, markers and legend. Two things in the shared
    summary rule have to be undone for this, or it looks broken:
 
-   The names must not inherit the link blue. Three venues set in --accent read
-   as three separate links - the same failure the spec documents for sienna in
-   running prose. Nothing here is accent-coloured at rest; hover does that job.
+   The venue names must not inherit the link blue. Three venues set in --accent
+   read as three separate links - the same failure the spec documents for
+   sienna in running prose. So the summary as a whole is muted and only the
+   label is accent, which keeps "Abstract" and "Selected Presentations" the
+   same colour - they are parallel controls and must look it.
 
-   Hover must not underline the whole line. The base rule underlines the entire
-   summary, which on a wrapping venue list is a wall of underline.
+   The colon is deliberately OUTSIDE the label span. It is punctuation
+   introducing the list, not part of the control, so it takes the list's muted
+   colour. A blue colon read as part of the label and looked like a mistake.
 
-   align-items is flex-start, not the inherited center, because once the line
-   wraps to two the centred caret floats in the middle of the block. The offset
-   is a margin rather than a transform: .caret already uses transform for its
-   rotation on open, and a second one would be overwritten. */
+   Hover must not reach the venue names, for the same reason as above, and must
+   not underline the whole line - the base rule underlines the entire summary,
+   which on a wrapping list is a wall of underline.
+
+   There is no trailing affordance beyond the caret. "more" and an ellipsis
+   were both built and rejected; "Selected" in the label already says the list
+   is a subset, so a trailing mark said it twice. Weight stays 400 throughout -
+   an earlier version set the label to ink 500, which made this row outweigh
+   Abstract. Colour does the work, not weight. */
 
 .talks > summary {
-  align-items: flex-start;
-  width: auto;
   color: var(--muted);
   line-height: 1.5;
 }
-/* No trailing affordance - no "more", no ellipsis, nothing after the last
-   venue. The word "Selected" in the label already says the list is a subset,
-   so a trailing mark says it a second time, and the line is better off ending
-   on a venue name than on furniture. Discoverability is carried by the label
-   instead: it is the only accent-coloured thing in the row, with the caret
-   beside it, so the control is the label and the content stays neutral.
-
-   Weight stays 400 everywhere. An earlier version set the label to ink 500,
-   which made this row outweigh Abstract - an inverted hierarchy, since the
-   abstract is the more important drawer. Colour does the work, not weight. */
-.talks > summary .caret { margin-top: 0.3em; color: var(--accent); }
-.talks > summary .talk-label { color: var(--accent); }
-/* Hover must not reach the venue names: three venues in accent read as three
-   separate links, which is the failure the muting exists to prevent. */
+.talks > summary .talk-label,
+.talks > summary .caret { color: var(--accent); }
 .talks > summary:hover { color: var(--muted); text-decoration: none; }
 .talks > summary:hover .talk-label { color: var(--accent-hov); text-decoration: underline; }
 .talks > summary:hover .caret { color: var(--accent-hov); }
