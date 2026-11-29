@@ -339,7 +339,13 @@ details > summary {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--accent);
+  /* Muted, not --accent. An accordion does not navigate, so painting it the
+     link colour makes the system claim something untrue - and at 9 Abstract
+     labels, 10 "more" and 19 carets it put 38 blue decoys against the 13 real
+     links on the Research page, diluting the PDF / NBER WP rows that are the
+     most-clicked things on the site. Hover brings the blue in, so the
+     affordance is revealed on contact rather than advertised at rest. */
+  color: var(--muted);
   font-size: 13.5px;
   width: fit-content;
   padding: 2px 0;
@@ -417,7 +423,7 @@ details[open] > summary .caret { transform: rotate(90deg); }
 
    The names must not inherit the link blue. Three venues set in --accent read
    as three separate links - the same failure the spec documents for sienna in
-   running prose. Only "more" and the caret are interactive-coloured.
+   running prose. Nothing here is accent-coloured at rest; hover does that job.
 
    Hover must not underline the whole line. The base rule underlines the entire
    summary, which on a wrapping venue list is a wall of underline.
@@ -433,11 +439,16 @@ details[open] > summary .caret { transform: rotate(90deg); }
   color: var(--muted);
   line-height: 1.5;
 }
-.talks > summary .caret { color: var(--accent); margin-top: 0.3em; }
+.talks > summary .caret { margin-top: 0.3em; }
 .talks > summary .talk-label { color: var(--ink); font-weight: 500; }
-.talks > summary .more { color: var(--accent); }
+/* "more" has to be findable without colour, or it reads as a fourth venue in
+   the list. Ink at 500 is the Media page's device for the same problem. */
+.talks > summary .more { color: var(--ink); font-weight: 500; }
+/* Hover must not turn the venue names blue - that is the wall-of-blue failure
+   the muting exists to fix. Only the affordance and the caret respond. */
 .talks > summary:hover { color: var(--muted); text-decoration: none; }
 .talks > summary:hover .more { color: var(--accent-hov); text-decoration: underline; }
+.talks > summary:hover .caret { color: var(--accent-hov); }
 /* Open, the full list is directly below, so the affordance has done its job. */
 .talks[open] > summary .more { display: none; }
 
