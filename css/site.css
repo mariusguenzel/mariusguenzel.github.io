@@ -379,7 +379,11 @@ details[open] > summary .caret { transform: rotate(180deg); }
    default and opened deliberately by someone who wants this specific
    abstract. It is not text anyone reads by accident. The presentations
    list below it is uncapped too, so the two panels now agree. */
-.panel.abstract { font-family: var(--serif); font-size: 15px; line-height: 1.65; }
+/* Muted, matching .panel.list. The abstract inherited --ink from the page while
+   the presentations list was --muted, so two adjacent drawers on the same entry
+   opened in different colours. Both are drawer content, so both are muted and
+   the two panels now agree. */
+.panel.abstract { font-family: var(--serif); font-size: 15px; line-height: 1.65; color: var(--muted); }
 /* Most abstracts are a single block. The handbook chapter carries a
    three-paragraph Summary instead, and the global `p { margin: 0 }`
    would otherwise run its paragraphs together. */
