@@ -422,10 +422,19 @@ details[open] > summary .caret { transform: rotate(180deg); }
    explicitly rather than relying on the font. Archivo sets the asterisk
    near the middle of the cap height, which reads as punctuation; lifted it
    reads as the reference mark it is. */
-/* The markers stay roman while the legend text around them is italic: an
-   italic asterisk no longer matches the upright one printed in the list, and
-   a reference mark has to be identical in both places to be matched by eye. */
-.panel .legend .mk {
+/* ONE rule for every marker, in the list and in the legend alike - the
+   selector is .panel .mk, not .panel .legend .mk, and that is the point. The
+   legend's asterisk was raised 0.22em while the list's was a bare character
+   sitting on the baseline, so the two never lined up and the reader could not
+   match a mark to its explanation. A reference mark is only a reference if it
+   is identical in both places.
+
+   Roman even though the legend text around it is italic: an italic asterisk
+   would not match the upright one in the list, reintroducing the same problem
+   from the other direction. Raised explicitly rather than trusting the font -
+   Archivo sets the asterisk near the middle of the cap height, which reads as
+   punctuation; lifted, it reads as the reference mark it is. */
+.panel .mk {
   color: var(--ink);
   font-weight: 500;
   font-style: normal;
