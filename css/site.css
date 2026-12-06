@@ -740,6 +740,17 @@ details[open] > summary .caret { transform: rotate(180deg); }
   line-height: 1.553;
 }
 
+/* The continuation: same colour, none of the weight or the size. It carries
+   "in economic and financial decisions", so the coloured run reads as one
+   phrase whose first half is emphasised, rather than as two marks with a
+   plain gap between them - which is why the preposition is inside it.
+
+   The brown doing two jobs at two strengths is the point. Bold brown is the
+   term; plain brown is the domain the term applies to. Do not give this one
+   weight as well: two 600 runs in a three-line paragraph is the "randomly
+   bold" failure again, at twice the width. */
+.term-soft { color: var(--theme); }
+
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
    the questions. Everything is visible at rest.
 
