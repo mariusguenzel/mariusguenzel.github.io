@@ -771,7 +771,7 @@ details[open] > summary .caret { transform: rotate(180deg); }
      The cost is the column's internal hierarchy: the gloss beneath is 14px,
      so the question-to-gloss ratio falls from 1.29 to 1.21. 16px was asked
      about and argued against - at 1.14 the gloss is 88% of its own heading
-     and the 14.5px paper links are level with it, which flattens the column
+     and the paper links are level with it, which flattens the column
      into a list. 17 is the floor for the same reason. */
   font-size: 17px;
   font-weight: 600;
@@ -801,7 +801,12 @@ details[open] > summary .caret { transform: rotate(180deg); }
   color: var(--muted);
   margin-bottom: 6px;
 }
-.theme-work a { font-family: var(--serif); font-size: 14.5px; line-height: 1.33; }
+/* 14px, down from 14.5. The question came down to 17 to meet .term, which
+   left the links only 2.5px below their own column heading and half a pixel
+   ABOVE the gloss that is meant to outrank them. At 14 they sit level with
+   the gloss instead, and colour does the separating - the gloss is muted
+   serif, these are --accent links. Column scale is now 17 / 14 / 14. */
+.theme-work a { font-family: var(--serif); font-size: 14px; line-height: 1.33; }
 /* Roman, not italic. The description is already three steps away from the
    heading above it - smaller, lighter, muted - so the italic was a fourth
    signal for a distinction that was not in doubt, and it read as a pull
