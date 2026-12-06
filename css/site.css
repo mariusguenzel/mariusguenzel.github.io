@@ -707,7 +707,7 @@ details[open] > summary .caret { transform: rotate(180deg); }
 .term {
   color: var(--ink);
   font-style: italic;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
@@ -737,7 +737,7 @@ details[open] > summary .caret { transform: rotate(180deg); }
 .theme-name {
   font-family: var(--serif);
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.01em;
   /* Italic to match .term on the word "encodings" in the standfirst above.
