@@ -725,9 +725,14 @@ details[open] > summary .caret { transform: rotate(180deg); }
    is a citation convention - so one page would have carried two different
    slants, visibly, with What's New's italic RFS a few hundred pixels below.
 
-   No weight and no slope here. The colour does the work; adding either on
-   top reads as a word shouting rather than a word belonging to a set. */
-.term { color: var(--theme); }
+   Weight 600 matches .theme-name, so the word and the questions now share
+   both colour and weight and differ only in size - 16px because it sits in
+   running prose, 18px because they are headings. No slope: the colour and
+   the weight are the tie, and a third signal on one word is shouting. */
+.term {
+  color: var(--theme);
+  font-weight: 600;
+}
 
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
    the questions. Everything is visible at rest.
