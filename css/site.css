@@ -15,6 +15,20 @@
   --venue:       #8F3D15;
   --keyline:     #C2601E;
 
+  /* Research-theme accent, home page only: the word "encodings" in the
+     standfirst and the three theme questions it introduces. Same hex as
+     --venue today, deliberately a separate token - the two are different
+     roles and either may move without the other. 6.22:1 on the ground.
+
+     The cost, recorded so it is a decision and not an accident: sienna now
+     carries a second meaning. On Research it means published venue; here it
+     means the research program. The two never share a page, but the home
+     page does name a journal in What's New (Review of Financial Studies,
+     plain italic per the prose rule) - so on this one page the accent sits
+     on the concept while the publication sits plain, which inverts the
+     site's own convention. Watch that line if this stays. */
+  --theme:       #8F3D15;
+
   --dark:        #24201D;
   --dark-text:   #CBC3BA;
   --dark-hi:     #F4F1EC;
@@ -692,8 +706,13 @@ details[open] > summary .caret { transform: rotate(180deg); }
    with three. Changing the word's ROLE was the only move left.
 
    The word now repeats in the sentence below, which is fine - every column
-   repeats its heading's key term in its own gloss. */
-.theme-lead { margin-bottom: 7px; }
+   repeats its heading's key term in its own gloss.
+
+   FIFTH attempt, and the first that can work. Colour appears at BOTH ends -
+   one word in the standfirst and the three questions below - so the reader
+   pairs them by hue instead of being asked to notice a resemblance. That is
+   what every earlier version lacked: a mark on one end only. */
+.term { color: var(--theme); }
 
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
    the questions. Everything is visible at rest.
@@ -725,6 +744,7 @@ details[open] > summary .caret { transform: rotate(180deg); }
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
+  color: var(--theme);
 }
 
 /* Headings wrap naturally. text-wrap: balance was tried and removed - it
