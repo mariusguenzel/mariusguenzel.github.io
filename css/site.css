@@ -707,6 +707,7 @@ details[open] > summary .caret { transform: rotate(180deg); }
 .term {
   color: var(--ink);
   font-style: italic;
+  font-weight: 600;
 }
 
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
