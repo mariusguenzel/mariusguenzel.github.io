@@ -641,11 +641,15 @@ details[open] > summary .caret { transform: rotate(180deg); }
    it took four lines of a 583px column and pushed the bio past the bottom
    of the 252px portrait. Full width it is three.
 
-   It matches #view-home .sub exactly - 17px/1.68 muted serif. It was built
-   at 16px to sit below the 18px .theme-name, and that was wrong: a third
-   size of muted serif prose on one page reads as drift, not as hierarchy.
-   The page gets two prose sizes, 20px ink for the lede and 17px muted for
-   everything else, and this is everything else.
+   It matches #view-home .sub exactly - 16px/1.65 muted serif - and the two
+   must stay matched. A third size of muted serif prose on one page reads as
+   drift, not as hierarchy, so the page gets two prose sizes: 20px ink for
+   the lede and 16px muted for everything else. This is everything else.
+
+   Both were 17px and came down together, to pull this sentence from four
+   lines to three. Note the floor: line count is set by character count, so
+   type size runs out as a lever quickly. If it ever needs to be shorter
+   again, cut words - do not shrink the whole bio to fix one rag.
 
    What keeps it from competing with the three questions is not size - 17
    against 18 is nothing - it is that .theme-name is weight 600 in full ink
@@ -657,8 +661,8 @@ details[open] > summary .caret { transform: rotate(180deg); }
    - one line instead of three themes. A line above them was never tried. */
 .theme-intro {
   font-family: var(--serif);
-  font-size: 17px;
-  line-height: 1.68;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--muted);
   margin: 0 0 18px;
   text-wrap: pretty;
@@ -788,7 +792,9 @@ details[open] > summary .caret { transform: rotate(180deg); }
 #view-home .portrait { width: 100%; height: auto; aspect-ratio: 1 / 1; }
 #view-home .portrait img { object-position: center top; }
 #view-home .lede { font-size: 20px; line-height: 1.6; }
-#view-home .sub { font-size: 17px; line-height: 1.68; margin-top: 12px; }
+/* Kept in step with .theme-intro, deliberately - see the note on that rule.
+   If one moves, the other moves with it. */
+#view-home .sub { font-size: 16px; line-height: 1.65; margin-top: 12px; }
 #view-home .whats-new { gap: 0 16px; }
 #view-home .whats-new > * { padding: 8px 0; }
 #view-home .whats-new > *:nth-child(1), #view-home .whats-new > *:nth-child(2) { padding-top: 0; }
