@@ -15,6 +15,22 @@
   --venue:       #8F3D15;
   --keyline:     #C2601E;
 
+  /* Research-theme colour, home page only: the word "encodings" in the
+     standfirst and the three theme questions it introduces. Colour appears at
+     BOTH ends on purpose - that is what ties them, and it is what six earlier
+     attempts lacked, each having marked the word alone.
+
+     7.60:1 on the ground, so it clears AA with room.
+
+     It is NOT a third accent, and the numbers are the argument. Hue 25 puts
+     it in the same family as the keyline (24) and the venue (20), but at 29%
+     saturation against their 73-74% - roughly a quarter of the chroma. It
+     sits between the warm neutrals (--ink 10%, --muted 8%) and the accents:
+     a saturated neutral. That is why it cannot be read as a journal name and
+     why it does not give sienna a second meaning, which is exactly what
+     killed the version of this that used --venue directly. */
+  --theme:       #5C4433;
+
 
   --dark:        #24201D;
   --dark-text:   #CBC3BA;
@@ -695,20 +711,23 @@ details[open] > summary .caret { transform: rotate(180deg); }
    The word now repeats in the sentence below, which is fine - every column
    repeats its heading's key term in its own gloss.
 
-   The treatment is italic ink, and .theme-name carries the SAME italic. That
-   is the whole mechanism, and it is why four earlier versions failed: each
-   marked the word alone. A mark on one end is a resemblance the reader is
-   asked to notice; the same slope at both ends is one device used twice.
+   The treatment is --theme, and .theme-name carries the same colour. Marking
+   both ends is the mechanism; see the token's note for why this hue and not
+   the venue sienna.
 
-   Ink, not colour. Sienna on both ends was built and rejected - it gave the
-   publication accent a second meaning, and on this page it put the accent on
-   a concept while the journal named in What's New stayed plain italic, which
-   inverts the site's own convention. */
-.term {
-  color: var(--ink);
-  font-style: italic;
-  font-weight: 400;
-}
+   Everything else was tried first and failed, so none of it gets retried:
+   ink italic on the word alone, ink at 600, the word set to .theme-name's
+   full 18px/600, the word promoted to a heading of its own above the
+   paragraph, --venue sienna at both ends, and true italic at both ends at
+   600 then 400. A mechanical skewX "half italic" was also costed out: it
+   slants roman letterforms rather than using Spectral's real italic cut, and
+   the site has ~28 true italics - including the journal names, where italic
+   is a citation convention - so one page would have carried two different
+   slants, visibly, with What's New's italic RFS a few hundred pixels below.
+
+   No weight and no slope here. The colour does the work; adding either on
+   top reads as a word shouting rather than a word belonging to a set. */
+.term { color: var(--theme); }
 
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
    the questions. Everything is visible at rest.
@@ -737,15 +756,13 @@ details[open] > summary .caret { transform: rotate(180deg); }
 .theme-name {
   font-family: var(--serif);
   font-size: 18px;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  /* Italic to match .term on the word "encodings" in the standfirst above.
-     The slope is the link between the two; neither works without the other.
-     Needs Spectral italic 600, which is why every page's font request now
-     asks for 1,600 - at italic 400 only, the browser synthesizes a slanted
-     600 and it smears. */
-  font-style: italic;
+  /* --theme, matching .term on the word "encodings" in the standfirst above.
+     The colour is the link between the two; neither works without the other,
+     so if one changes the other changes with it. */
+  color: var(--theme);
 }
 
 /* Headings wrap naturally. text-wrap: balance was tried and removed - it
