@@ -641,18 +641,24 @@ details[open] > summary .caret { transform: rotate(180deg); }
    it took four lines of a 583px column and pushed the bio past the bottom
    of the 252px portrait. Full width it is three.
 
-   Set 16px muted against the 18px theme names on purpose: it introduces the
-   columns, so it must not outrank them. Do not promote it to ink or to the
-   17px of .sub - at that point it competes with the three questions, which
-   is the failure every rejected treatment of this block shared.
+   It matches #view-home .sub exactly - 17px/1.68 muted serif. It was built
+   at 16px to sit below the 18px .theme-name, and that was wrong: a third
+   size of muted serif prose on one page reads as drift, not as hierarchy.
+   The page gets two prose sizes, 20px ink for the lede and 17px muted for
+   everything else, and this is everything else.
+
+   What keeps it from competing with the three questions is not size - 17
+   against 18 is nothing - it is that .theme-name is weight 600 in full ink
+   while this is roman and muted. Keep it muted. Promoting it to ink is the
+   change that would actually outrank the columns.
 
    Note for anyone reading the list below: "a thesis line" appears there as a
    rejected option. Those fifteen were all REPLACEMENTS for the three columns
    - one line instead of three themes. A line above them was never tried. */
 .theme-intro {
   font-family: var(--serif);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.68;
   color: var(--muted);
   margin: 0 0 18px;
   text-wrap: pretty;
