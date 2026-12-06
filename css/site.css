@@ -668,34 +668,32 @@ details[open] > summary .caret { transform: rotate(180deg); }
   text-wrap: pretty;
 }
 
-/* The one word in the standfirst that names the research program instead of
-   describing it, and it was getting lost in three lines of even grey.
+/* The standfirst's own heading, and the reason the block above it works.
 
-   It is set to .theme-name exactly - 18px, weight 600, ink, -0.01em - so it
-   reads as the same KIND of object as the three questions below rather than
-   merely as an emphasised word. Keep the two rules in step: if .theme-name
-   moves, this moves with it, or the whole device stops working.
+   Each theme column is three parts in a fixed order: a rule, a bold ink
+   heading, a muted gloss. The standfirst already sat directly under the
+   .sec-head hairline, so it already had the rule - give it a heading and it
+   becomes the same KIND of object as a column, just spanning the measure
+   instead of a third of it. The connection to the three questions is then
+   one pattern used four times, once wide and three times narrow, which is
+   something a reader can actually see.
 
-   Two earlier attempts and why they failed, so neither gets retried. Ink
-   italic: nothing else on the home page is italic, so the word pointed at
-   nothing and read as an isolated flourish. Ink at weight 600 but still
-   16px: sharing one attribute with the questions is a resemblance, not a
-   connection - two bold things near each other.
+   It carries .theme-name itself rather than a copy of its declarations, so
+   the two can never drift. This rule only adds the spacing .theme has from
+   its flex gap: 7px, the same distance every column puts between its own
+   heading and gloss.
 
-   line-height is the catch. An 18px inline inheriting the paragraph's 1.65
-   would compute to 29.7px against the paragraph's own 26.4px line box and
-   open the leading on that one line. 1.467 puts it back to 26.4 exactly.
+   Three failed attempts first, so none gets retried. The word was styled
+   inline inside the sentence - as ink italic, then ink at weight 600, then
+   at .theme-name's full 18px/600/-0.01em. All three read as a randomly bold
+   word, and the reason is structural, not typographic: an inline word in
+   running prose reads as emphasis whatever type it is given, because the
+   questions are standalone blocks and it is not. One thing also cannot pair
+   with three. Changing the word's ROLE was the only move left.
 
-   Deliberately not colour: sienna is reserved for published-venue text on
-   the Research page, blue means interactive, and a coloured word in a
-   paragraph with no link reads as a broken one. */
-.term {
-  color: var(--ink);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.467;
-}
+   The word now repeats in the sentence below, which is fine - every column
+   repeats its heading's key term in its own gloss. */
+.theme-lead { margin-bottom: 7px; }
 
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
    the questions. Everything is visible at rest.
