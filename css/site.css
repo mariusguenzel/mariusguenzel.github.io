@@ -745,11 +745,20 @@ details[open] > summary .caret { transform: rotate(180deg); }
    phrase whose first half is emphasised, rather than as two marks with a
    plain gap between them - which is why the preposition is inside it.
 
-   The brown doing two jobs at two strengths is the point. Bold brown is the
-   term; plain brown is the domain the term applies to. Do not give this one
-   weight as well: two 600 runs in a three-line paragraph is the "randomly
-   bold" failure again, at twice the width. */
-.term-soft { color: var(--theme); }
+   The brown doing two jobs at two strengths is the point. 600 is the term,
+   500 the domain it applies to, 400 muted the prose around both - a three
+   step descent out of the highlight rather than a cliff. 500 is a real
+   Spectral cut and is already in every page's font request; it is the exact
+   half step between the paragraph's 400 and .term's 600.
+
+   Do not take this to 600 as well. Two 600 runs back to back in a
+   three-line paragraph is the "randomly bold" failure again, at twice the
+   width, and it would leave nothing distinguishing the term from its
+   domain. */
+.term-soft {
+  color: var(--theme);
+  font-weight: 500;
+}
 
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
    the questions. Everything is visible at rest.
