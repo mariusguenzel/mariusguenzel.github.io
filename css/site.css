@@ -671,20 +671,30 @@ details[open] > summary .caret { transform: rotate(180deg); }
 /* The one word in the standfirst that names the research program instead of
    describing it, and it was getting lost in three lines of even grey.
 
-   It borrows .theme-name's voice on purpose - ink, serif, weight 600 - so
-   the eye rhymes it with the three questions sitting 18px below. That is the
-   whole point of the rule. This was first built as ink italic and the italic
-   was the mistake: nothing else on the home page is italic, so the word
-   pointed at nothing and read as an isolated flourish. Emphasis that quotes
-   something else on the page connects; emphasis invented for one word does
-   not. If .theme-name ever changes weight, change this with it.
+   It is set to .theme-name exactly - 18px, weight 600, ink, -0.01em - so it
+   reads as the same KIND of object as the three questions below rather than
+   merely as an emphasised word. Keep the two rules in step: if .theme-name
+   moves, this moves with it, or the whole device stops working.
+
+   Two earlier attempts and why they failed, so neither gets retried. Ink
+   italic: nothing else on the home page is italic, so the word pointed at
+   nothing and read as an isolated flourish. Ink at weight 600 but still
+   16px: sharing one attribute with the questions is a resemblance, not a
+   connection - two bold things near each other.
+
+   line-height is the catch. An 18px inline inheriting the paragraph's 1.65
+   would compute to 29.7px against the paragraph's own 26.4px line box and
+   open the leading on that one line. 1.467 puts it back to 26.4 exactly.
 
    Deliberately not colour: sienna is reserved for published-venue text on
    the Research page, blue means interactive, and a coloured word in a
    paragraph with no link reads as a broken one. */
 .term {
   color: var(--ink);
+  font-size: 18px;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.467;
 }
 
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
