@@ -725,13 +725,19 @@ details[open] > summary .caret { transform: rotate(180deg); }
    is a citation convention - so one page would have carried two different
    slants, visibly, with What's New's italic RFS a few hundred pixels below.
 
-   Weight 600 matches .theme-name, so the word and the questions now share
-   both colour and weight and differ only in size - 16px because it sits in
-   running prose, 18px because they are headings. No slope: the colour and
-   the weight are the tie, and a third signal on one word is shouting. */
+   Colour, weight AND size all match .theme-name - both are 17px/600/--theme,
+   so the word and a question are typographically identical and differ only
+   in position. 17 is a meeting point: the word came up from 16, the
+   questions down from 18. No slope; the three shared properties are the tie.
+
+   line-height is the catch. A 17px inline inheriting the paragraph's 1.65
+   computes to 28.05px against the paragraph's own 26.4px line box and would
+   open the leading on that one line. 1.553 puts it back to 26.4 exactly. */
 .term {
   color: var(--theme);
   font-weight: 600;
+  font-size: 17px;
+  line-height: 1.553;
 }
 
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
@@ -760,13 +766,20 @@ details[open] > summary .caret { transform: rotate(180deg); }
 }
 .theme-name {
   font-family: var(--serif);
-  font-size: 18px;
+  /* 17px, down from 18, to meet .term on the word "encodings" in the
+     standfirst - the two are now identical in face, size, weight and colour.
+     The cost is the column's internal hierarchy: the gloss beneath is 14px,
+     so the question-to-gloss ratio falls from 1.29 to 1.21. 16px was asked
+     about and argued against - at 1.14 the gloss is 88% of its own heading
+     and the 14.5px paper links are level with it, which flattens the column
+     into a list. 17 is the floor for the same reason. */
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  /* --theme, matching .term on the word "encodings" in the standfirst above.
-     The colour is the link between the two; neither works without the other,
-     so if one changes the other changes with it. */
+  /* --theme, matching .term. The colour and size are the link between the
+     two; neither works without the other, so if one changes so does the
+     other. */
   color: var(--theme);
 }
 
