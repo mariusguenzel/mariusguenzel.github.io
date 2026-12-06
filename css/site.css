@@ -669,22 +669,22 @@ details[open] > summary .caret { transform: rotate(180deg); }
 }
 
 /* The one word in the standfirst that names the research program instead of
-   describing it, and it was getting lost in three lines of even grey. Ink
-   against the paragraph's muted is 13.83:1 against 4.97:1; the italic says
-   "term being introduced" where the ink only says "look here", so the two
-   do different jobs and are worth having together.
+   describing it, and it was getting lost in three lines of even grey.
+
+   It borrows .theme-name's voice on purpose - ink, serif, weight 600 - so
+   the eye rhymes it with the three questions sitting 18px below. That is the
+   whole point of the rule. This was first built as ink italic and the italic
+   was the mistake: nothing else on the home page is italic, so the word
+   pointed at nothing and read as an isolated flourish. Emphasis that quotes
+   something else on the page connects; emphasis invented for one word does
+   not. If .theme-name ever changes weight, change this with it.
 
    Deliberately not colour: sienna is reserved for published-venue text on
    the Research page, blue means interactive, and a coloured word in a
-   paragraph with no link reads as a broken one. Deliberately not weight:
-   semibold in running prose reads as marketing emphasis, which is the wrong
-   register for this page, and Spectral ships here with italic at 400 only -
-   so a bold italic would be synthesized by the browser and smear.
-
-   It is an <em> in the markup, so the slope survives even with no CSS. */
+   paragraph with no link reads as a broken one. */
 .term {
   color: var(--ink);
-  font-style: italic;
+  font-weight: 600;
 }
 
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
