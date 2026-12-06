@@ -632,6 +632,32 @@ details[open] > summary .caret { transform: rotate(180deg); }
 .themes-wide { margin-top: 54px; }
 .wrap-wide { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); }
 
+/* Standfirst between the section rule and the three columns. The owner's
+   sentence, and it lives here rather than in the bio because of the copy
+   rule: the bio says who and how, the themes say what. This one names
+   outcomes - investment, valuations, careers, repayment - so it is what.
+
+   It runs on the full measure, not in the bio column, because at 45 words
+   it took four lines of a 583px column and pushed the bio past the bottom
+   of the 252px portrait. Full width it is three.
+
+   Set 16px muted against the 18px theme names on purpose: it introduces the
+   columns, so it must not outrank them. Do not promote it to ink or to the
+   17px of .sub - at that point it competes with the three questions, which
+   is the failure every rejected treatment of this block shared.
+
+   Note for anyone reading the list below: "a thesis line" appears there as a
+   rejected option. Those fifteen were all REPLACEMENTS for the three columns
+   - one line instead of three themes. A line above them was never tried. */
+.theme-intro {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+
 /* Capped columns. Static: no hover colour, no click behaviour, no links on
    the questions. Everything is visible at rest.
 
